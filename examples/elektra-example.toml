@@ -1,0 +1,58 @@
+# SAI Development Profile Configuration
+# This file configures deployment settings for the 'dev' profile
+
+[account]
+# StarkNet RPC endpoint
+rpc_url = "http://localhost:5050/"
+
+# Your StarkNet account address
+account_address = "0x2af9427c5a277474c079a1283c880ee8a6f0f8fbf73ce969c08d88befec1bba"
+
+# Your account's private key either as a hex string or using a keystore
+private_key = "0x1800000000300000180000000000030000000000003006001800006600"
+keystore_path = "./keystore.json"
+keystore_password = "password"
+
+# this can also be used as an env variable I also want support for different
+# 
+
+[classes]
+erc20 = "0x123456789abcdef123456789abcdef1234567890abcdef1234567890abcdef"
+
+[classes.erc721]
+hash = "0xabcdef123456789abcdef123456789abcdef123456789abcdef1234567890abcdef"
+
+[contracts]
+stark = "0x123456789abcdef123456789abcdef1234567890abcdef1234567890abcdef"
+
+[contracts.ethe]
+address = "0x123456789abcdef123456789abcdef1234567890abcdef1234567890abcdef"
+
+
+# Contract declaration configurations
+# Maps tags to contract files for declaration
+[declares.foo]
+
+[declares.bar]
+# Contract name (optional, defaults to tag)
+name = "bar"
+path = "./target/dev/my_tests_bar.contract_class.json"
+file_name = "my_tests_bar.contract_class.json"
+
+
+[deploys.foo]
+# Reference to declared class, if no class or class_hash is specified, it will use the tag as the class tag
+# If the contract is already deployed at the specified address, it will not be redeployed
+class = "foo"
+class_hash = "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+# Alternative: use specific class hash instead of tag
+# class_hash = "0x1234567890abcdef1234567890abcdef123456789"
+
+# Deployment salt (optional, auto-generated if not provided)
+salt = "0x0"
+
+# Whether this is a unique deployment per deployer
+unique = false
+
+# Constructor arguments as hex strings
+calldata = ["0x1234556", ""]

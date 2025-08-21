@@ -1,0 +1,1 @@
+{"version":1,"contracts":[{"id":"2ha1t7but9dv6","package_name":"my_tests","contract_name":"my_contract","module_path":"my_tests::contract::my_contract","artifacts":{"sierra":"my_tests_my_contract.contract_class.json","casm":"my_tests_my_contract.compiled_contract_class.json"}}]}
